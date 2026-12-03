@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+npm-debug.log*

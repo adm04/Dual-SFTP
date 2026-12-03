@@ -1,0 +1,182 @@
+/* Hallmark v2.0.0 | scope: app screen | genre: modern-minimal | direction: custom, inferred (tone technical and austere, material: the product UI itself) | signature: two live server panes with the transfer rail between them | sweep: sloplint not installed, floor checked by hand */
+/* critique: a desktop tool, not a dashboard; one blue signal, hairline borders, mono only where the material is paths, sizes and modes */
+/* waive: body 16px -> 14px inside file tables and dialogs, because dense file lists are the job of an app screen */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ------------------------------------------------------------------ tokens */
+
+:root {
+  --radius: 0.5rem;
+  --font-ui: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* light: white panels on warm grey */
+  --background: oklch(0.972 0.004 85);
+  --foreground: oklch(0.21 0.008 270);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.962 0.004 85);
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.52 0.18 258);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.948 0.005 85);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.948 0.005 85);
+  --muted-foreground: oklch(0.47 0.01 270);
+  --accent: oklch(0.21 0.008 270 / 0.055);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.54 0.21 27);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.52 0.13 155);
+  --warning: oklch(0.6 0.14 70);
+  --border: oklch(0.895 0.006 85);
+  --input: oklch(0.86 0.007 85);
+  --ring: oklch(0.52 0.18 258);
+  --selection: oklch(0.52 0.18 258 / 0.1);
+  --overlay: oklch(0.21 0.008 270 / 0.32);
+  --track: oklch(0.21 0.008 270 / 0.08);
+}
+
+.dark {
+  /* dark: near-black app, dark grey panels, one restrained blue */
+  --background: oklch(0.14 0.003 270);
+  --foreground: oklch(0.96 0.002 270);
+  --surface: oklch(0.172 0.004 270);
+  --surface-2: oklch(0.198 0.005 270);
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.2 0.005 270);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.6 0.16 257);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.235 0.005 270);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.225 0.005 270);
+  --muted-foreground: oklch(0.7 0.008 270);
+  --accent: oklch(1 0 0 / 0.06);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.64 0.19 25);
+  --destructive-foreground: oklch(0.99 0 0);
+  --success: oklch(0.74 0.14 155);
+  --warning: oklch(0.8 0.13 80);
+  --border: oklch(1 0 0 / 0.085);
+  --input: oklch(1 0 0 / 0.13);
+  --ring: oklch(0.66 0.15 257);
+  --selection: oklch(0.6 0.16 257 / 0.17);
+  --overlay: oklch(0 0 0 / 0.55);
+  --track: oklch(1 0 0 / 0.08);
+}
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-selection: var(--selection);
+  --color-overlay: var(--overlay);
+  --color-track: var(--track);
+}
+
+/* -------------------------------------------------------------------- base */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  html:not(.dark) {
+    color-scheme: light;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    font-feature-settings: "ss01", "cv11";
+  }
+  #root {
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--selection);
+  }
+  /* Every interactive element shows focus at once: no transition on the ring. */
+  :where(a, button, input, textarea, select, summary, [role="button"], [role="menuitem"], [role="tab"], [role="checkbox"], [role="row"], [tabindex]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    transition: none;
+  }
+  .font-mono,
+  code,
+  kbd {
+    font-feature-settings: "zero" 1;
+  }
+}
+
+/* Theme switches cross-fade surfaces and text only, never layout. */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease,
+    fill 220ms ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Thin scrollbars that follow the theme. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--input) transparent;
+}
